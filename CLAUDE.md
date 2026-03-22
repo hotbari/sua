@@ -264,3 +264,11 @@ export async function GET(request: NextRequest): Promise<NextResponse<ApiRespons
 - 레이아웃: `components/layout/`에 공통 레이아웃
 - 프로바이더: `components/providers/`에 Context Provider 래퍼
 - 사용자 대면 텍스트는 한국어로 작성
+
+
+
+## SKILL, AGENT 참조 규치
+- agent, skill, team 생성시 해당 git 참조하여 작성
+CLAUDE_SKILL_GITHUB="https://github.com/anthropics/skills"
+NEXT_PUBLIC_APP_DESCRIPTION="Next.js v15, TypeScript, TailwindCSS v4, shadcn/ui로 구성된 스타터 킷"
+
