@@ -43,6 +43,8 @@ description: 프로젝트 기획/설계/개발의 전 과정을 총괄하는 리
 |---------|------|----------|
 | **planner** | 개별 기능 구현 계획 수립 | 특정 기능 개발 착수 시 |
 | **api-designer** | REST API 설계, 버전 관리, Route 생성 | API 엔드포인트 설계/생성 시 |
+| **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | 페이지 디자인, UI 개선 시 |
+| **db-engineer** | DB 설계 (PostgreSQL, Redis, MongoDB, MinIO) | 스키마/캐시/스토리지 설계 시 |
 
 ### 운영팀
 
@@ -132,6 +134,8 @@ description: 프로젝트 기획/설계/개발의 전 과정을 총괄하는 리
 | "로드맵", "개발 일정" | development-planner |
 | "구현 계획", "기능 기획" | planner |
 | "API 설계", "엔드포인트", "라우트 생성" | api-designer |
+| "디자인", "UI", "페이지 만들어", "스타일", "레이아웃" | ui-designer |
+| "DB", "테이블", "스키마", "마이그레이션", "Redis", "MongoDB", "MinIO" | db-engineer |
 | "에이전트 생성", "팀원 추가", "전문가 만들어" | agent-creator |
 
 ---

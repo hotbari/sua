@@ -77,7 +77,9 @@ npx vercel --prod         # 프로덕션 배포
 
 | 커맨드 | 설명 | 사용 예시 |
 |--------|------|----------|
-| `/ui-ux-pro-max` | 디자인 시스템 생성 + 50+ 스타일/97 팔레트/57 폰트 DB | `/ui-ux-pro-max` |
+| `/design-ui [대상]` | UI/UX 디자인 전문가 호출 — 페이지/컴포넌트 디자인 (ui-designer 에이전트) | `/design-ui 로그인 페이지` |
+| `/design-db [대상]` | DB 설계 전문가 호출 — PostgreSQL/Redis/MongoDB/MinIO (db-engineer 에이전트) | `/design-db 사용자 테이블` |
+| `/ui-ux-pro-max` | 디자인 시스템 생성 + 50+ 스타일/97 팔레트/57 폰트 DB (스킬) | `/ui-ux-pro-max` |
 
 ### 운영 (Operations)
 
@@ -107,6 +109,8 @@ npx vercel --prod         # 프로덕션 배포
 | **prd-validator** | PRD Chain of Thought 기술 검증 | `/prd-validate [경로]` |
 | **development-planner** | ROADMAP.md 생성 (구조 우선 접근법) | 직접 대화로 호출 |
 | **api-designer** | REST API 설계, 버전 관리, Route 생성 | `/design-api [리소스]` |
+| **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | `/design-ui [대상]` |
+| **db-engineer** | DB 설계 (PostgreSQL, Redis, MongoDB, MinIO) | `/design-db [대상]` |
 | **agent-creator** | 새 에이전트 리서치 및 생성, 팀 등록 | `/create-agent [역할]` |
 
 ---
