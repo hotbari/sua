@@ -77,12 +77,7 @@ npx vercel --prod         # 프로덕션 배포
 
 | 커맨드 | 설명 | 사용 예시 |
 |--------|------|----------|
-| `/frontend-design` | 독창적 프론트엔드 디자인 생성 (Anthropic 공식, AI slop 방지) | `/frontend-design 랜딩 페이지` |
-| `/web-design-guidelines` | UI 코드 접근성/성능/UX 감사 (Vercel 100+ 규칙) | `/web-design-guidelines` |
-| `/ui-ux-pro-max` | 디자인 시스템 생성 + 스타일/팔레트/폰트 DB | `/ui-ux-pro-max` |
-| `/audit` | UI 디자인 감사 (Impeccable) | `/audit` |
-| `/polish` | UI 폴리싱 - 스페이싱/타이포/상태 개선 (Impeccable) | `/polish` |
-| `/critique` | UI 디자인 비평 및 개선점 제시 (Impeccable) | `/critique` |
+| `/ui-ux-pro-max` | 디자인 시스템 생성 + 50+ 스타일/97 팔레트/57 폰트 DB | `/ui-ux-pro-max` |
 
 ### 운영 (Operations)
 
