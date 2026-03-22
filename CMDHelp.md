@@ -67,6 +67,7 @@ npx vercel --prod         # 프로덕션 배포
 
 | 커맨드 | 설명 | 사용 예시 |
 |--------|------|----------|
+| `/develop-frontend [대상]` | Next.js/React 프론트엔드 구현 — Server/Client 판단, 데이터 페칭 (frontend-developer 에이전트) | `/develop-frontend 대시보드 페이지` |
 | `/design-api [리소스]` | REST API 설계 + 버전 관리 자동 적용 + Route 파일 생성 (api-designer 에이전트) | `/design-api parts CRUD` |
 | `/verify` | 빌드 + 타입 + 린트 + 테스트 + console.log + TODO/FIXME + Git 상태 종합 검증 | `/verify` |
 | `/tdd [기능]` | TDD 사이클 (RED→GREEN→REFACTOR) 강제 실행 | `/tdd 장바구니 금액 계산 함수` |
@@ -115,6 +116,7 @@ npx vercel --prod         # 프로덕션 배포
 | **prd-generator** | PRD 작성 (7개 섹션, 기능ID 체계) | `/prd-generate [아이디어]` |
 | **prd-validator** | PRD Chain of Thought 기술 검증 | `/prd-validate [경로]` |
 | **development-planner** | ROADMAP.md 생성 (구조 우선 접근법) | 직접 대화로 호출 |
+| **frontend-developer** | Next.js/React 프론트엔드 구현 (Server/Client Component) | `/develop-frontend [대상]` |
 | **api-designer** | REST API 설계, 버전 관리, Route 생성 | `/design-api [리소스]` |
 | **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | `/design-ui [대상]` |
 | **db-engineer** | DB 설계 (PostgreSQL, Redis, MongoDB, MinIO) | `/design-db [대상]` |
