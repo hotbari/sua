@@ -1,5 +1,7 @@
 # /tdd - 테스트 주도 개발
 
+> 📋 **컨텍스트**: `.claude/contexts/dev.md`의 개발 체크리스트를 적용하세요.
+
 TDD (Test-Driven Development) 사이클로 기능을 구현합니다.
 
 ## 입력
@@ -60,8 +62,7 @@ npx vitest run [테스트파일]
 
 ## 커버리지 기준
 
-- 일반 코드: **최소 80%**
-- 금융 계산, 인증, 보안 코드: **100%**
+> `.claude/contexts/dev.md`의 커버리지 기준을 따릅니다.
 
 ## 출력 형식
 

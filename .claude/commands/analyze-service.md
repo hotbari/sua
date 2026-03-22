@@ -1,5 +1,7 @@
 # /analyze-service - 서비스 분석
 
+> 📋 **컨텍스트**: `.claude/contexts/research.md`의 리서치 원칙을 적용하세요.
+
 서비스/제품을 체계적으로 분석하여 전략적 인사이트를 도출합니다. 이 커맨드는 `service-analyst` 에이전트의 분석 프레임워크를 실행합니다.
 
 > **다른 도구와의 차이**: `/research-market`은 시장 전체의 규모/성장률/트렌드를 조사합니다. `/analyze-service`는 특정 서비스의 경쟁/사용자/SWOT를 분석합니다.
@@ -92,6 +94,4 @@ WebSearch와 WebFetch를 활용하여 공개 정보를 수집하세요.
 
 ## 주의사항
 
-- 코드 변경 없이 분석에만 집중합니다
-- 데이터에 기반한 객관적 분석을 제공합니다
-- 추측이 필요한 부분은 명시적으로 가정(Assumption)임을 표기합니다
+> `.claude/contexts/research.md`의 핵심 원칙을 따릅니다.

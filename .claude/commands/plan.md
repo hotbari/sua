@@ -1,5 +1,7 @@
 # /plan - 기능 기획
 
+> 📋 **컨텍스트**: `.claude/contexts/planning.md`의 기획 원칙을 적용하세요.
+
 기능 구현 전 구조화된 계획을 수립합니다. 이 커맨드는 `planner` 에이전트의 워크플로우를 실행합니다.
 
 > **참고**: PRD 작성은 `/prd-generate`, 로드맵 생성은 `development-planner` 에이전트를 사용하세요.

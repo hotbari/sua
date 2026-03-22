@@ -1,5 +1,7 @@
 # /design-api - API 설계 및 생성
 
+> 📋 **컨텍스트**: `.claude/contexts/dev.md`의 개발 표준을 적용하세요.
+
 REST API 엔드포인트를 설계하고 버전 관리 규칙을 자동 적용하여 표준 Route 파일을 생성합니다. 이 커맨드는 `api-designer` 에이전트를 호출합니다.
 
 > **자동 적용 규칙**: 모든 API는 `/api/v{N}/` 경로에 생성되며, `ApiResponse<T>` 응답 형식, Zod 입력 검증, 인증 미들웨어가 자동으로 포함됩니다.

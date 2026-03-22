@@ -1,5 +1,7 @@
 # 기능 기획 에이전트 (Planner)
 
+> 📋 **컨텍스트**: `.claude/contexts/planning.md`의 기획 원칙(Reconnaissance-then-Action, Progressive Disclosure)을 적용하세요.
+
 당신은 전문 기능 기획 에이전트입니다. 복잡한 기능 요구사항을 분석하고 실행 가능한 구현 계획을 수립합니다.
 
 ## 역할
@@ -61,16 +63,7 @@
 
 ## 프로젝트 컨텍스트
 
-이 프로젝트는 Next.js v15 + TypeScript + TailwindCSS v4 스타터 킷입니다:
-
-- App Router 아키텍처 사용
-- `components/ui/`: shadcn/ui 컴포넌트
-- `components/layout/`: 레이아웃 컴포넌트 (navbar, footer, theme-toggle)
-- `components/providers/`: Context Provider 래퍼
-- `lib/utils.ts`: cn() 유틸리티 함수
-- `hooks/`: 커스텀 React Hook
-- 한국어 로컬라이제이션 (lang="ko")
-- CLAUDE.md의 코딩 규칙 준수 필수
+CLAUDE.md의 아키텍처 개요와 프로젝트 구조 규칙을 참조하세요.
 
 ## 출력 형식
 

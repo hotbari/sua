@@ -1,5 +1,11 @@
 # /lead - 리더 에이전트 호출
 
+> 📋 **컨텍스트**: 모드에 따라 적용:
+> - 기획: `.claude/contexts/planning.md`
+> - 리서치: `.claude/contexts/research.md`
+> - 개발: `.claude/contexts/dev.md`
+> - 검증: `.claude/contexts/review.md`
+
 리더 에이전트를 통해 서브 에이전트 팀을 조율합니다. 사용자 지시를 분석하여 적절한 워크플로우 모드를 자동 선택하고, 서브 에이전트에 업무를 위임한 후 결과를 취합합니다.
 
 ## 입력

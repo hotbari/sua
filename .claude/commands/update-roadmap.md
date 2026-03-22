@@ -5,6 +5,8 @@ allowed-tools: ['Read(docs/ROADMAP.md:*)', 'Edit(docs/ROADMAP.md:*)']
 
 # Claude 명령어: Update Roadmap
 
+> 📋 **컨텍스트**: `.claude/contexts/planning.md`의 기획 워크플로우를 참조하세요.
+
 완료된 작업을 ROADMAP.md에 체크하고 진행 상황을 업데이트합니다.
 
 ## 사용법
