@@ -46,6 +46,13 @@ description: 프로젝트 기획/설계/개발의 전 과정을 총괄하는 리
 | **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | 페이지 디자인, UI 개선 시 |
 | **db-engineer** | DB 설계 (PostgreSQL, Redis, MongoDB, MinIO) | 스키마/캐시/스토리지 설계 시 |
 
+### 품질팀
+
+| 에이전트 | 역할 | 호출 시점 |
+|---------|------|----------|
+| **qa-engineer** | 테스트 전략/자동화 (Playwright E2E, Vitest) | 테스트 설계/작성, 커버리지 관리 시 |
+| **security-auditor** | 보안 취약점 탐지, OWASP Top 10 검증 | 보안 감사, 코드 리뷰, 배포 전 검증 시 |
+
 ### 운영팀
 
 | 에이전트 | 역할 | 호출 시점 |
@@ -136,6 +143,8 @@ description: 프로젝트 기획/설계/개발의 전 과정을 총괄하는 리
 | "API 설계", "엔드포인트", "라우트 생성" | api-designer |
 | "디자인", "UI", "페이지 만들어", "스타일", "레이아웃" | ui-designer |
 | "DB", "테이블", "스키마", "마이그레이션", "Redis", "MongoDB", "MinIO" | db-engineer |
+| "테스트", "E2E", "커버리지", "Playwright", "Vitest", "QA" | qa-engineer |
+| "보안", "security", "취약점", "감사", "audit", "암호화", "OWASP" | security-auditor |
 | "에이전트 생성", "팀원 추가", "전문가 만들어" | agent-creator |
 
 ---

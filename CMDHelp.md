@@ -81,6 +81,13 @@ npx vercel --prod         # 프로덕션 배포
 | `/design-db [대상]` | DB 설계 전문가 호출 — PostgreSQL/Redis/MongoDB/MinIO (db-engineer 에이전트) | `/design-db 사용자 테이블` |
 | `/ui-ux-pro-max` | 디자인 시스템 생성 + 50+ 스타일/97 팔레트/57 폰트 DB (스킬) | `/ui-ux-pro-max` |
 
+### 품질 (Quality)
+
+| 커맨드 | 설명 | 사용 예시 |
+|--------|------|----------|
+| `/test [대상]` | 테스트 전략 수립 + 코드 작성 (Playwright E2E, Vitest) — qa-engineer 에이전트 | `/test 로그인 기능` |
+| `/audit-security [대상]` | OWASP Top 10 보안 감사 + 취약점 보고서 — security-auditor 에이전트 | `/audit-security app/api/` |
+
 ### 운영 (Operations)
 
 | 커맨드 | 설명 | 사용 예시 |
@@ -111,6 +118,8 @@ npx vercel --prod         # 프로덕션 배포
 | **api-designer** | REST API 설계, 버전 관리, Route 생성 | `/design-api [리소스]` |
 | **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | `/design-ui [대상]` |
 | **db-engineer** | DB 설계 (PostgreSQL, Redis, MongoDB, MinIO) | `/design-db [대상]` |
+| **qa-engineer** | 테스트 전략/자동화 (Playwright E2E, Vitest) | `/test [대상]` |
+| **security-auditor** | 보안 감사, OWASP Top 10, 암호화/RLS 검증 | `/audit-security [대상]` |
 | **agent-creator** | 새 에이전트 리서치 및 생성, 팀 등록 | `/create-agent [역할]` |
 
 ---
