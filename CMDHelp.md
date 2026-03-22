@@ -111,11 +111,11 @@ npx vercel --prod         # 프로덕션 배포
 |---------|------|------------|
 | **leader** | 서브 에이전트 조율, 결과 취합, Gate Review | `/lead [지시]` |
 | **planner** | 기능 구현 계획 수립 | `/plan [기능]` |
-| **architect** | 아키텍처 결정, ADR 작성 | 직접 대화로 호출 |
+| **architect** | 아키텍처 결정, ADR 작성 | `/architect [주제]` |
 | **service-analyst** | 시장/경쟁/SWOT 분석 | `/analyze-service [서비스]` |
 | **prd-generator** | PRD 작성 (7개 섹션, 기능ID 체계) | `/prd-generate [아이디어]` |
 | **prd-validator** | PRD Chain of Thought 기술 검증 | `/prd-validate [경로]` |
-| **development-planner** | ROADMAP.md 생성 (구조 우선 접근법) | 직접 대화로 호출 |
+| **development-planner** | ROADMAP.md 생성 (구조 우선 접근법) | `/roadmap [작업]` |
 | **frontend-developer** | Next.js/React 프론트엔드 구현 (Server/Client Component) | `/develop-frontend [대상]` |
 | **api-designer** | REST API 설계, 버전 관리, Route 생성 | `/design-api [리소스]` |
 | **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | `/design-ui [대상]` |
