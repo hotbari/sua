@@ -26,7 +26,7 @@ export const userSchema = z.object({
   phone: z.string().min(1, "전화번호를 입력하세요"),
   department: z.string().min(1, "부서명을 입력하세요"),
   role: z.enum(["admin", "member"], {
-    required_error: "역할을 선택하세요",
+    message: "역할을 선택하세요",
   }),
 });
 
@@ -36,7 +36,7 @@ export const partSchema = z.object({
   category_id: z.string().min(1, "카테고리를 선택하세요"),
   model_name: z.string().min(1, "모델명을 입력하세요"),
   manufacturer: z.string().min(1, "제조사를 입력하세요"),
-  specs: z.record(z.union([z.string(), z.number()])),
+  specs: z.record(z.string(), z.union([z.string(), z.number()])),
   list_price: z.number().min(0, "리스트가는 0 이상이어야 합니다"),
   market_price: z.number().min(0, "시장가는 0 이상이어야 합니다"),
   cost_price: z.number().min(0, "원가는 0 이상이어야 합니다"),
@@ -57,7 +57,7 @@ export const categorySchema = z.object({
   name: z.string().min(1, "카테고리명을 입력하세요").regex(/^[a-z_]+$/, "영문 소문자와 언더스코어만 사용 가능합니다"),
   display_name: z.string().min(1, "표시명을 입력하세요"),
   group: z.enum(["server_parts", "network_infra"], {
-    required_error: "그룹을 선택하세요",
+    message: "그룹을 선택하세요",
   }),
   spec_fields: z.array(specFieldSchema).min(1, "스펙 필드를 1개 이상 정의하세요"),
 });
@@ -67,7 +67,7 @@ export const categorySchema = z.object({
 export const bidResultSchema = z.object({
   quotation_id: z.string().min(1),
   result: z.enum(["won", "lost"], {
-    required_error: "결과를 선택하세요",
+    message: "결과를 선택하세요",
   }),
   reason: z.string().min(1, "사유를 입력하세요"),
 });

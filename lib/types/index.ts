@@ -217,3 +217,37 @@ export interface BidHistoryStats {
   monthly_trend: { month: string; win_rate: number }[];
   failure_reasons: { reason: string; count: number }[];
 }
+
+// --- 제안서 타입 (re-export) ---
+
+export type {
+  ProposalStatus,
+  EvaluationPriority,
+  ChapterStatus,
+  CriteriaCoverage,
+  EvaluationCriteria,
+  MandatoryRequirement,
+  StrategyPoint,
+  ProposalRfpAnalysis,
+  ProposalDiagram,
+  ProposalChapter,
+  PriceProposalItem,
+  PriceProposal,
+  CriteriaReview,
+  ProposalReview,
+  Proposal,
+  ProposalFormData,
+  ProposalChapterFormData,
+  ProposalFilterParams,
+  RequirementCategory,
+  RequirementPriority,
+  NfrSubCategory,
+  Requirement,
+  TechnicalSpec,
+  HumanResourceSpec,
+  DeliverableSpec,
+  ScheduleSpec,
+  TraceabilityItem,
+  RequirementSummary,
+  EnhancedProposalRfpAnalysis,
+} from "./proposal";

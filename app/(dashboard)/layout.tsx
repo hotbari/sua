@@ -8,12 +8,14 @@ import {
   TrendingUp,
   Users,
   LogOut,
+  FileEdit,
 } from "lucide-react";
 
 const menuItems = [
   { href: "/dashboard", label: "대시보드", icon: LayoutDashboard, roles: ["super_admin", "admin", "member"] },
   { href: "/parts", label: "부품 관리", icon: Wrench, roles: ["super_admin", "admin"] },
   { href: "/rfp", label: "RFP 업로드", icon: FileText, roles: ["super_admin", "admin", "member"] },
+  { href: "/proposal", label: "제안서 관리", icon: FileEdit, roles: ["super_admin", "admin", "member"] },
   { href: "/quotation", label: "견적 생성", icon: Calculator, roles: ["super_admin", "admin", "member"] },
   { href: "/quotation-history", label: "견적 이력", icon: ClipboardList, roles: ["super_admin", "admin", "member"] },
   { href: "/bid-history", label: "낙찰 이력", icon: TrendingUp, roles: ["super_admin", "admin", "member"] },

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { Badge } from "@/components/ui/badge"
 import { ThemeToggle } from "./theme-toggle"
 
 export function Navbar() {
@@ -9,36 +8,11 @@ export function Navbar() {
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="hidden font-bold sm:inline-block">
-              Next.js Starter Kit
+              JakePlanner
             </span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm lg:gap-6">
-            <Link
-              href="/"
-              className="transition-colors hover:text-foreground/80 text-foreground"
-            >
-              홈
-            </Link>
-            <Link
-              href="/about"
-              className="transition-colors hover:text-foreground/80 text-muted-foreground"
-            >
-              소개
-            </Link>
-            <Link
-              href="/docs"
-              className="transition-colors hover:text-foreground/80 text-muted-foreground"
-            >
-              문서
-            </Link>
-          </nav>
         </div>
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            <Badge variant="secondary" className="mr-2">
-              v1.0.0
-            </Badge>
-          </div>
+        <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center">
             <ThemeToggle />
           </nav>

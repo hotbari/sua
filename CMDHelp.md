@@ -67,27 +67,19 @@ npx vercel --prod         # 프로덕션 배포
 
 | 커맨드 | 설명 | 사용 예시 |
 |--------|------|----------|
-| `/develop-frontend [대상]` | Next.js/React 프론트엔드 구현 — Server/Client 판단, 데이터 페칭 (frontend-developer 에이전트) | `/develop-frontend 대시보드 페이지` |
 | `/design-api [리소스]` | REST API 설계 + 버전 관리 자동 적용 + Route 파일 생성 (api-designer 에이전트) | `/design-api parts CRUD` |
 | `/verify` | 빌드 + 타입 + 린트 + 테스트 + console.log + TODO/FIXME + Git 상태 종합 검증 | `/verify` |
 | `/tdd [기능]` | TDD 사이클 (RED→GREEN→REFACTOR) 강제 실행 | `/tdd 장바구니 금액 계산 함수` |
 | `/checkpoint [설명]` | 현재 작업 상태를 체크포인트로 저장 (WIP 커밋) | `/checkpoint 로그인 UI 완성` |
 | `/update-roadmap` | ROADMAP.md에서 완료된 Task 체크 및 진행상황 업데이트 | `/update-roadmap` |
 
-### 디자인 (Design)
+### 제안서 (Proposal)
 
 | 커맨드 | 설명 | 사용 예시 |
 |--------|------|----------|
-| `/design-ui [대상]` | UI/UX 디자인 전문가 호출 — 페이지/컴포넌트 디자인 (ui-designer 에이전트) | `/design-ui 로그인 페이지` |
-| `/design-db [대상]` | DB 설계 전문가 호출 — PostgreSQL/Redis/MongoDB/MinIO (db-engineer 에이전트) | `/design-db 사용자 테이블` |
-| `/ui-ux-pro-max` | 디자인 시스템 생성 + 50+ 스타일/97 팔레트/57 폰트 DB (스킬) | `/ui-ux-pro-max` |
-
-### 품질 (Quality)
-
-| 커맨드 | 설명 | 사용 예시 |
-|--------|------|----------|
-| `/test [대상]` | 테스트 전략 수립 + 코드 작성 (Playwright E2E, Vitest) — qa-engineer 에이전트 | `/test 로그인 기능` |
-| `/audit-security [대상]` | OWASP Top 10 보안 감사 + 취약점 보고서 — security-auditor 에이전트 | `/audit-security app/api/` |
+| `/write-proposal [RFP]` | 공공 제안서 전체 작성 (RFP 분석 → 기술 제안서 → 가격 제안서 → 검토) | `/write-proposal docs/rfp/서버구축-RFP.pdf` |
+| `/analyze-rfp [RFP]` | RFP 평가항목/배점/자격요건 분석 (rfp-analyzer 에이전트) | `/analyze-rfp docs/rfp/서버구축-RFP.pdf` |
+| `/review-proposal [경로]` | 완성된 제안서 품질 검토 및 예상점수 산출 (proposal-reviewer 에이전트) | `/review-proposal docs/proposals/서버구축/` |
 
 ### 운영 (Operations)
 
@@ -111,18 +103,17 @@ npx vercel --prod         # 프로덕션 배포
 |---------|------|------------|
 | **leader** | 서브 에이전트 조율, 결과 취합, Gate Review | `/lead [지시]` |
 | **planner** | 기능 구현 계획 수립 | `/plan [기능]` |
-| **architect** | 아키텍처 결정, ADR 작성 | `/architect [주제]` |
+| **architect** | 아키텍처 결정, ADR 작성 | 직접 대화로 호출 |
 | **service-analyst** | 시장/경쟁/SWOT 분석 | `/analyze-service [서비스]` |
 | **prd-generator** | PRD 작성 (7개 섹션, 기능ID 체계) | `/prd-generate [아이디어]` |
 | **prd-validator** | PRD Chain of Thought 기술 검증 | `/prd-validate [경로]` |
-| **development-planner** | ROADMAP.md 생성 (구조 우선 접근법) | `/roadmap [작업]` |
-| **frontend-developer** | Next.js/React 프론트엔드 구현 (Server/Client Component) | `/develop-frontend [대상]` |
+| **development-planner** | ROADMAP.md 생성 (구조 우선 접근법) | 직접 대화로 호출 |
 | **api-designer** | REST API 설계, 버전 관리, Route 생성 | `/design-api [리소스]` |
-| **ui-designer** | UI/UX 디자인, 컴포넌트 스타일링, 디자인 리뷰 | `/design-ui [대상]` |
-| **db-engineer** | DB 설계 (PostgreSQL, Redis, MongoDB, MinIO) | `/design-db [대상]` |
-| **qa-engineer** | 테스트 전략/자동화 (Playwright E2E, Vitest) | `/test [대상]` |
-| **security-auditor** | 보안 감사, OWASP Top 10, 암호화/RLS 검증 | `/audit-security [대상]` |
 | **agent-creator** | 새 에이전트 리서치 및 생성, 팀 등록 | `/create-agent [역할]` |
+| **rfp-analyzer** | RFP 평가항목/배점/가중치 분석 | `/analyze-rfp [RFP]` |
+| **proposal-writer** | 기술 제안서 본문 작성 (평가항목별) | `/write-proposal` 내 자동 호출 |
+| **price-proposal** | 가격 제안서/산출내역서 작성 | `/write-proposal` 내 자동 호출 |
+| **proposal-reviewer** | 제안서 품질 검토, 예상점수 산출 | `/review-proposal [경로]` |
 
 ---
 
@@ -157,6 +148,9 @@ npx vercel --prod         # 프로덕션 배포
 기획 시작:     /lead [프로젝트 아이디어]
 PRD 작성:      /prd-generate [아이디어]
 PRD 검증:      /prd-validate
+제안서 작성:   /write-proposal [RFP]
+RFP 분석:      /analyze-rfp [RFP]
+제안서 검토:   /review-proposal [경로]
 코드 검증:     /verify
 체크포인트:    /checkpoint [설명]
 로드맵 업데이트: /update-roadmap

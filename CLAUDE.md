@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-이 파일은 이 레포지토리에서 Claude Code (claude.ai/code)가 작업할 때 필요한 지침을 제공합니다.
+이 프로젝트는 **Claude Code 에이전트 팀 + Next.js 스타터킷**입니다. 리더 에이전트(`/lead`)가 전문 에이전트 팀(기획/설계/제안)을 조율하며, Next.js v15 기반 웹 앱 스타터킷을 포함합니다. 에이전트 정의는 `.claude/agents/`, 커맨드는 `.claude/commands/`에 있습니다.
 
 ## 개발 명령어
 

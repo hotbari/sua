@@ -1,127 +1,111 @@
-# Next.js Starter Kit
+# JakePlanner
 
-현대적인 웹 개발을 위한 완전한 스타터 킷입니다.
+Claude Code 에이전트 팀 + Next.js 기반 개발 스타터킷
 
-## ✨ 기술 스택
+## 개요
 
-- **[Next.js v15](https://nextjs.org)** - React 기반 풀스택 프레임워크
-- **[TypeScript](https://www.typescriptlang.org)** - 타입 안전성을 위한 언어
-- **[TailwindCSS v4](https://tailwindcss.com)** - 유틸리티 기반 CSS 프레임워크
-- **[shadcn/ui](https://ui.shadcn.com)** - 재사용 가능한 UI 컴포넌트
-- **[Lucide React](https://lucide.dev)** - 아름다운 아이콘 라이브러리
-- **[next-themes](https://github.com/pacocoursey/next-themes)** - 다크모드 지원
+JakePlanner는 **Claude Code의 에이전트 시스템**과 **Next.js v15 스타터킷**을 결합한 개발 환경입니다. 리더 에이전트가 팀을 조율하고, 전문 에이전트들이 기획/설계/제안서 작성 등의 업무를 수행합니다.
 
-## 🚀 빠른 시작
+## 에이전트 팀 구성
 
-### 1. 의존성 설치
+```
+                    ┌──────────┐
+                    │  Leader  │  /lead
+                    │ (리더/총괄)│
+                    └────┬─────┘
+          ┌──────────────┼──────────────┐
+          ▼              ▼              ▼
+    ┌── 기획팀 ──┐ ┌── 설계팀 ──┐ ┌── 제안팀 ──┐
+    │            │ │            │ │            │
+    └────────────┘ └────────────┘ └────────────┘
+```
+
+| 팀 | 에이전트 | 커맨드 | 역할 |
+|----|---------|--------|------|
+| 총괄 | leader | `/lead` | 팀 조율, 업무 위임, 결과 취합 |
+| 기획 | service-analyst | `/analyze-service` | 시장/경쟁/SWOT 분석 |
+| 기획 | prd-generator | `/prd-generate` | PRD 작성 |
+| 기획 | prd-validator | `/prd-validate` | PRD 기술 검증 |
+| 설계 | planner | `/plan` | 기능 구현 계획 |
+| 설계 | api-designer | `/design-api` | REST API 설계 |
+| 제안 | rfp-analyzer | `/analyze-rfp` | RFP 분석, 요구사항 도출 |
+| 제안 | proposal-writer | `/write-proposal` | 기술 제안서 작성 |
+| 제안 | proposal-reviewer | `/review-proposal` | 제안서 품질 검토 |
+| 운영 | agent-creator | `/create-agent` | 새 에이전트 생성 |
+
+## 기술 스택
+
+- **프레임워크**: Next.js v15 (App Router, Turbopack)
+- **언어**: TypeScript
+- **스타일링**: TailwindCSS v4 + shadcn/ui
+- **테마**: next-themes (라이트/다크/시스템)
+
+## 시작하기
 
 ```bash
+# 의존성 설치
 npm install
-# 또는
-yarn install
-# 또는
-pnpm install
-```
 
-### 2. 환경변수 설정
-
-```bash
+# 환경변수 설정
 cp .env.example .env.local
-```
 
-`.env.local` 파일을 편집하여 필요한 환경변수를 설정하세요.
-
-### 3. 개발 서버 실행
-
-```bash
+# 개발 서버 실행
 npm run dev
-# 또는
-yarn dev
-# 또는
-pnpm dev
 ```
 
-[http://localhost:3000](http://localhost:3000)에서 결과를 확인하세요.
+[http://localhost:3000](http://localhost:3000)에서 확인
 
-## 📁 프로젝트 구조
-
-```
-├── app/                    # Next.js 앱 라우터
-│   ├── globals.css        # 전역 스타일
-│   ├── layout.tsx         # 루트 레이아웃
-│   └── page.tsx           # 홈페이지
-├── components/            # React 컴포넌트
-│   ├── ui/               # shadcn/ui 컴포넌트
-│   ├── layout/           # 레이아웃 컴포넌트
-│   └── providers/        # Context 프로바이더
-├── lib/                  # 유틸리티 함수
-└── public/               # 정적 파일
-```
-
-## 🎨 UI 컴포넌트
-
-이 프로젝트는 shadcn/ui를 사용합니다. 새로운 컴포넌트를 추가하려면:
+## 슬래시 커맨드
 
 ```bash
-npx shadcn@latest add [component-name]
+# 리더에게 업무 지시 (자동 위임)
+/lead [지시사항]
+
+# 개별 에이전트 직접 호출
+/analyze-rfp [RFP 분석 요청]
+/write-proposal [제안서 작성 요청]
+/plan [기능 기획 요청]
+/design-api [API 설계 요청]
+
+# 유틸리티
+/verify          # 빌드/린트/타입체크 검증
+/checkpoint      # 진행 상황 저장
+/init-project    # 프로젝트 초기화
 ```
 
-사용 가능한 컴포넌트:
-- Button, Card, Input, Label
-- Navigation Menu, Dropdown Menu
-- Badge 등
+## 개발 명령어
 
-## 🌙 다크모드
+```bash
+npm run dev        # 개발 서버 (Turbopack)
+npm run build      # 프로덕션 빌드
+npm run start      # 프로덕션 서버
+npm run lint       # 린트 검사
+npx tsc --noEmit   # 타입 체크
+```
 
-다크모드가 기본적으로 설정되어 있습니다:
-- 시스템 테마 자동 감지
-- 라이트/다크/시스템 모드 전환
-- 테마 상태 유지
+## 프로젝트 구조
 
-## 📝 스크립트
+```
+.claude/
+├── agents/        # 에이전트 정의 (leader, rfp-analyzer 등)
+├── commands/      # 슬래시 커맨드 정의
+└── skills/        # 스킬 정의 (init-project 등)
+app/
+├── (dashboard)/   # 대시보드 라우트 그룹 (스켈레톤)
+├── api/v1/        # REST API (버전 관리)
+├── login/         # 로그인
+└── setup/         # 초기 설정
+components/
+├── ui/            # shadcn/ui 컴포넌트
+├── layout/        # 레이아웃 (navbar, footer)
+└── providers/     # Context Provider
+lib/
+└── types/         # TypeScript 타입 정의
+docs/
+└── proposals/     # 에이전트 산출물
+```
 
-- `npm run dev` - 개발 서버 실행
-- `npm run build` - 프로덕션 빌드
-- `npm run start` - 프로덕션 서버 실행
-- `npm run lint` - ESLint 실행
+## 문서
 
-## 🔧 사용자 정의
-
-### 테마 색상 변경
-
-`app/globals.css`에서 CSS 변수를 수정하여 테마를 사용자 정의할 수 있습니다.
-
-### 컴포넌트 추가
-
-`components/` 디렉토리에 새로운 컴포넌트를 추가하세요. shadcn/ui 컴포넌트는 `components/ui/`에 자동으로 설치됩니다.
-
-## 🚀 배포
-
-### Vercel (권장)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-### 기타 플랫폼
-
-- **Netlify**: `npm run build && npm run export`
-- **Docker**: Dockerfile 포함
-- **정적 호스팅**: `npm run build && npm run export`
-
-## 📚 학습 자료
-
-- [Next.js 문서](https://nextjs.org/docs)
-- [TailwindCSS 문서](https://tailwindcss.com/docs)
-- [shadcn/ui 문서](https://ui.shadcn.com)
-- [TypeScript 문서](https://www.typescriptlang.org/docs)
-
-## 🤝 기여하기
-
-1. 이 저장소를 포크합니다
-2. 기능 브랜치를 생성합니다 (`git checkout -b feature/amazing-feature`)
-3. 변경사항을 커밋합니다 (`git commit -m '멋진 기능 추가'`)
-4. 브랜치에 푸시합니다 (`git push origin feature/amazing-feature`)
-5. Pull Request를 생성합니다
-
-## 📄 라이선스
-
-MIT 라이선스 하에 배포됩니다. 자세한 내용은 `LICENSE` 파일을 참조하세요.
+- [CLAUDE.md](CLAUDE.md) — Claude Code 개발 지침
+- [CMDHelp.md](CMDHelp.md) — 커맨드 도움말
