@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-이 프로젝트는 **Claude Code 에이전트 팀 + Next.js 스타터킷**입니다. 리더 에이전트(`/lead`)가 전문 에이전트 팀(기획/설계/제안)을 조율하며, Next.js v15 기반 웹 앱 스타터킷을 포함합니다. 에이전트 정의는 `.claude/agents/`, 커맨드는 `.claude/commands/`에 있습니다.
+이 프로젝트는 **네이버 CMS MVP 개발**입니다. 리더 에이전트(`/lead`)가 전문 에이전트 팀(기획/설계/제안)을 조율하며, Next.js v15 기반 웹 앱 스타터킷을 포함합니다. 에이전트 정의는 `.claude/agents/`, 커맨드는 `.claude/commands/`에 있습니다.
 
 ## 개발 명령어
 
@@ -23,6 +23,36 @@ npx tsc --noEmit
 # shadcn/ui 컴포넌트 추가
 npx shadcn@latest add [component-name]
 ```
+
+## 기술 스택 (네이버 RFP 준수)
+
+> 참조: `docs/(제안요청서)_ADVoost_Screen_매체의_효율적인_발굴_및_연동을_위한_제안_요청서_f.pdf` §5
+
+### Frontend
+
+| 분류 | 기술 |
+|------|------|
+| 언어/프레임워크 | JavaScript(ES6+), TypeScript(TSX), React, Next.js, CSS, HTML |
+| 상태관리 | `@tanstack/react-query`, `Jotai` |
+| 차트 | `billboard.js` |
+| 날짜 | `date-fns` |
+| 유틸리티 | `lodash` |
+| 데이터 검증 | `zod` |
+| 실시간 통신 | `socket.io` |
+| 테스트/품질 | Jest, ESLint, Prettier |
+| 성능 최적화 | SSR, SSG 활용 |
+
+### Backend
+
+| 분류 | 기술 |
+|------|------|
+| 언어/프레임워크 | Spring Boot 3.0.6+, Kotlin 1.8.21+, JDK 11+ |
+| 데이터베이스 | PostgreSQL (최신 버전) |
+| 오브젝트 스토리지 | MinIO (최신 버전) — 소재 파일, 썸네일 저장 |
+| ORM | JPA |
+| 로깅 | logback |
+| 테스트/품질 | Kotest, mockk, KTLint |
+
 
 ## 아키텍처 개요
 
@@ -60,6 +90,20 @@ npx shadcn@latest add [component-name]
 - OKLCH 색상 값으로 라이트/다크 모드 간 더 나은 지각적 균일성 제공
 - `cn()` 유틸리티로 클래스 조합하는 shadcn/ui 패턴을 따르는 컴포넌트
 - Border radius 시스템: 기본값 `10px`로 `--radius-sm`부터 `--radius-xl`까지
+
+### UI/네비게이션 디자인 규칙
+
+- **메뉴 depth**: 최대 3depth, 가급적 2depth로 설계
+  - 1depth: 사이드바 GNB (5~7개 이내)
+  - 2depth: 페이지 내 탭/서브 네비게이션
+  - 3depth: 모달, 슬라이드 패널 등 (최소화)
+- **사이드바 메뉴 수**: 1depth 기준 최대 7개 (인지 부하 최소화)
+- **시스템 메뉴**(알림, 마이페이지 등)는 사이드바가 아닌 TopBar에 배치
+- **유사 기능 통합**: 동일 워크플로우의 하위 기능은 페이지 내 탭으로 처리
+  - 예: 소재 관리 + 소재 검수 → "콘텐츠" 1개 메뉴 + 탭
+  - 예: 재생목록 + 편성표 + 구좌현황 → "편성" 1개 메뉴 + 탭
+- **네이버 디자인 참조**: 브랜드 컬러 #03C75A, Noto Sans KR, 흰색 사이드바, 카드 radius 14px
+
 
 ## 환경 설정
 
@@ -267,8 +311,17 @@ export async function GET(request: NextRequest): Promise<NextResponse<ApiRespons
 
 
 
-## SKILL, AGENT 참조 규치
+## RFP 참조
+
+- **제안요청서**: `docs/(제안요청서)_ADVoost_Screen_매체의_효율적인_발굴_및_연동을_위한_제안_요청서_f.pdf`
+- **발주처**: 네이버 주식회사 (ADVoost Screen)
+- **업무 기간**: 계약 후 12개월 (첫 매체사 CMS 구축 3개월 목표)
+- **업무 수행 인력**: 네이버 사업장 상주
+- **산출물 소유권**: 네이버에 귀속
+- **보안 요구사항**: NDA 체결, 개발보안 절차 준수, 취약점 점검, 정보보호 교육
+
+## SKILL, AGENT 참조 규칙
 - agent, skill, team 생성시 해당 git 참조하여 작성
 CLAUDE_SKILL_GITHUB="https://github.com/anthropics/skills"
-NEXT_PUBLIC_APP_DESCRIPTION="Next.js v15, TypeScript, TailwindCSS v4, shadcn/ui로 구성된 스타터 킷"
+NEXT_PUBLIC_APP_DESCRIPTION="네이버 CMS MVP — ADVoost Screen 매체 연동 CMS"
 

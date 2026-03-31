@@ -1,82 +1,92 @@
-{
-  "permissions": {
-    "allow": [
-      "Read",
-      "Write",
-      "Edit",
-      "WebFetch",
-      "WebSearch",
-      "Bash",
-      "mcp__sequential-thinking",
-      "mcp__shadcn",
-      "mcp__shadcn__search_items_in_registries",
-      "mcp__shadcn__get_add_command_for_items",
-      "mcp__shadcn__get_audit_checklist",
-      "mcp__shadcn__get_item_examples_from_registries",
-      "mcp__shadcn__get_project_registries",
-      "mcp__shadcn__list_items_in_registries",
-      "mcp__shadcn__view_items_in_registries",
-      "mcp__context7__resolve-library-id",
-      "mcp__context7__get-library-docs",
-      "mcp__context7__query-docs",
-      "mcp__slack__slack_list_channels",
-      "mcp__slack__slack_post_message",
-      "mcp__slack__slack_get_channel_history",
-      "mcp__slack__slack_get_thread_replies",
-      "mcp__shrimp-task-manager__init_project_rules",
-      "mcp__shrimp-task-manager__plan_task",
-      "mcp__shrimp-task-manager__analyze_task",
-      "mcp__shrimp-task-manager__reflect_task",
-      "mcp__shrimp-task-manager__split_tasks",
-      "mcp__shrimp-task-manager__list_tasks",
-      "mcp__shrimp-task-manager__execute_task",
-      "mcp__shrimp-task-manager__verify_task",
-      "mcp__shrimp-task-manager__get_task_detail",
-      "mcp__shrimp-task-manager__process_thought",
-      "mcp__shrimp-task-manager__delete_task",
-      "mcp__shrimp-task-manager__clear_all_tasks",
-      "mcp__shrimp-task-manager__update_task",
-      "mcp__shrimp-task-manager__query_task",
-      "mcp__shrimp-task-manager__research_mode",
-      "Bash(node_modules/.bin/next build:*)"
-    ],
-    "deny": [],
-    "ask": []
-  },
-  "enableAllProjectMcpServers": true,
-  "hooks": {
-    "postToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "command": "npx tsc --noEmit --pretty 2>&1 | head -20"
-      }
-    ],
-    "stop": [
-      {
-        "command": "echo '--- 품질 확인 ---' && npx tsc --noEmit 2>&1 | tail -5 && echo '---' && grep -rn 'console\\.log' --include='*.ts' --include='*.tsx' app/ components/ lib/ 2>/dev/null | head -5 && echo '확인 완료'"
-      }
-    ],
-    "Notification": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/notification-hook.sh"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-hook.sh"
-          }
-        ]
-      }
-    ]
-  }
-}
+// {
+//   "permissions": {
+//     "allow": [
+//       "Read",
+//       "Write",
+//       "Edit",
+//       "WebFetch",
+//       "WebSearch",
+//       "Bash",
+//       "mcp__sequential-thinking",
+//       "mcp__shadcn",
+//       "mcp__shadcn__search_items_in_registries",
+//       "mcp__shadcn__get_add_command_for_items",
+//       "mcp__shadcn__get_audit_checklist",
+//       "mcp__shadcn__get_item_examples_from_registries",
+//       "mcp__shadcn__get_project_registries",
+//       "mcp__shadcn__list_items_in_registries",
+//       "mcp__shadcn__view_items_in_registries",
+//       "mcp__context7__resolve-library-id",
+//       "mcp__context7__get-library-docs",
+//       "mcp__context7__query-docs",
+//       "mcp__slack__slack_list_channels",
+//       "mcp__slack__slack_post_message",
+//       "mcp__slack__slack_get_channel_history",
+//       "mcp__slack__slack_get_thread_replies",
+//       "mcp__shrimp-task-manager__init_project_rules",
+//       "mcp__shrimp-task-manager__plan_task",
+//       "mcp__shrimp-task-manager__analyze_task",
+//       "mcp__shrimp-task-manager__reflect_task",
+//       "mcp__shrimp-task-manager__split_tasks",
+//       "mcp__shrimp-task-manager__list_tasks",
+//       "mcp__shrimp-task-manager__execute_task",
+//       "mcp__shrimp-task-manager__verify_task",
+//       "mcp__shrimp-task-manager__get_task_detail",
+//       "mcp__shrimp-task-manager__process_thought",
+//       "mcp__shrimp-task-manager__delete_task",
+//       "mcp__shrimp-task-manager__clear_all_tasks",
+//       "mcp__shrimp-task-manager__update_task",
+//       "mcp__shrimp-task-manager__query_task",
+//       "mcp__shrimp-task-manager__research_mode",
+//       "Bash(node_modules/.bin/next build:*)",
+//       "Bash(git ls-tree:*)",
+//       "Bash(brew list:*)",
+//       "Bash(python3 -c \"import docx; print\\(''python-docx available''\\)\")",
+//       "Bash(python3:*)",
+//       "Bash(grep -E \"\\\\.\\(md|xlsx\\)$\")",
+//       "Bash(grep -E \"\\\\.md$|\\\\.xlsx$\")"
+//     ],
+//     "deny": [],
+//     "ask": []
+//   },
+//   "enableAllProjectMcpServers": true,
+//   "hooks": {
+//     "postToolUse": [
+//       {
+//         "matcher": "Edit|Write",
+//         "command": "npx tsc --noEmit --pretty 2>&1 | head -20"
+//       },
+//       {
+//         "matcher": "Edit|Write",
+//         "command": "bash -c 'FILE=\"$TOOL_INPUT_FILE\"; case \"$FILE\" in */PRD.md|*/ROADMAP.md|*/tasks/*.md) echo \"⚠️ 문서 변경 감지: $FILE — /validate-docs 실행을 권장합니다\" ;; esac'"
+//       }
+//     ],
+//     "stop": [
+//       {
+//         "command": "echo '--- 품질 확인 ---' && npx tsc --noEmit 2>&1 | tail -5 && echo '---' && grep -rn 'console\\.log' --include='*.ts' --include='*.tsx' app/ components/ lib/ 2>/dev/null | head -5 && echo '확인 완료'"
+//       }
+//     ],
+//     "Notification": [
+//       {
+//         "matcher": "*",
+//         "hooks": [
+//           {
+//             "type": "command",
+//             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/notification-hook.sh"
+//           }
+//         ]
+//       }
+//     ],
+//     "Stop": [
+//       {
+//         "matcher": "*",
+//         "hooks": [
+//           {
+//             "type": "command",
+//             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-hook.sh"
+//           }
+//         ]
+//       }
+//     ]
+//   }
+// }

@@ -22,7 +22,7 @@
 - 마이그레이션 파일 생성 (up/down)
 - 인덱스 설계 및 쿼리 최적화 (EXPLAIN ANALYZE)
 - 트랜잭션 관리
-- Supabase 연동 시 Auth/Storage/Realtime 고려
+- JPA 엔티티 매핑 및 Spring Boot 연동 고려
 
 ### Redis — 캐시/세션/실시간
 

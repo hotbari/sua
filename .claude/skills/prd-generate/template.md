@@ -87,8 +87,10 @@
 
 ### 백엔드 & 데이터베이스
 
-- **Supabase** - BaaS (인증, DB, 실시간)
+- **Spring Boot 3.0.6+** (Kotlin 1.8.21+) - 백엔드 프레임워크
 - **PostgreSQL** - 관계형 DB
+- **MinIO** - 오브젝트 스토리지 (소재 파일, 썸네일)
+- **JPA** - ORM
 
 ### 배포
 

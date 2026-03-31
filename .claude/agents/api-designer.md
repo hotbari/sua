@@ -64,7 +64,7 @@
 ║  - Request: {RequestType}                    ║
 ║  - Response: ApiResponse<{ResponseType}>     ║
 ║                                              ║
-║  🔒 인증: 필수 (Supabase Auth)                ║
+║  🔒 인증: 필수 (JWT)                           ║
 ║  ✅ 검증: Zod 스키마                           ║
 ║                                              ║
 ║  📁 생성 파일                                  ║

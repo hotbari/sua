@@ -1,30 +1,31 @@
+import { mockDashboard } from "@/lib/mock/dashboard";
+import { KpiSection } from "@/components/dashboard/kpi-section";
+import { CampaignCharts } from "@/components/dashboard/campaign-charts";
+import { RevenueChart } from "@/components/dashboard/revenue-chart";
+import { SlotChart } from "@/components/dashboard/slot-chart";
+import { ActionItems } from "@/components/dashboard/action-items";
+import { EndingCampaigns } from "@/components/dashboard/ending-campaigns";
+import { RecentMaterials } from "@/components/dashboard/recent-materials";
+
 export default function DashboardPage() {
+  const d = mockDashboard;
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold">대시보드</h2>
-        <p className="text-muted-foreground">F012 — 최근 견적, 진행 건수, 낙찰률 요약</p>
+      <KpiSection kpis={d.kpis} />
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <CampaignCharts byStatus={d.campaignByStatus} byType={d.campaignByType} />
+        <RevenueChart data={d.monthlyRevenue} />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="border rounded-lg p-4">
-          <p className="text-sm text-muted-foreground">진행 중</p>
-          <p className="text-2xl font-bold">0</p>
-        </div>
-        <div className="border rounded-lg p-4">
-          <p className="text-sm text-muted-foreground">완료</p>
-          <p className="text-2xl font-bold">0</p>
-        </div>
-        <div className="border rounded-lg p-4">
-          <p className="text-sm text-muted-foreground">낙찰</p>
-          <p className="text-2xl font-bold">0</p>
-        </div>
-        <div className="border rounded-lg p-4">
-          <p className="text-sm text-muted-foreground">월간 낙찰률</p>
-          <p className="text-2xl font-bold">--%</p>
-        </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <SlotChart data={d.slotOccupancy} advertisers={d.topAdvertisers} />
+        <ActionItems items={d.actionItems} />
       </div>
-      <div className="border rounded-lg p-6">
-        <p className="text-sm text-muted-foreground">최근 견적 목록 (최신 5건) — Task 007에서 UI 구현 예정</p>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <EndingCampaigns campaigns={d.endingCampaigns} />
+        <RecentMaterials materials={d.recentMaterials} />
       </div>
     </div>
   );

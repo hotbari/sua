@@ -255,8 +255,10 @@ model: sonnet
 
 ### 🗄️ 백엔드 & 데이터베이스
 
-- **Supabase** - BaaS (인증, 데이터베이스, 실시간 구독)
-- **PostgreSQL** - 관계형 데이터베이스 (Supabase 포함)
+- **Spring Boot 3.0.6+** - Kotlin 기반 백엔드 프레임워크
+- **PostgreSQL** - 관계형 데이터베이스
+- **MinIO** - S3 호환 오브젝트 스토리지 (소재 파일, 썸네일)
+- **JPA** - ORM
 
 ### 🚀 배포 & 호스팅
 
@@ -282,7 +284,7 @@ model: sonnet
 - **Next.js 15 기반**: 최신 App Router, 향상된 성능, React 19 지원
 - **TailwindCSS v4**: 설정 파일 없는 새로운 CSS 엔진 활용
 - **TypeScript**: 최신 타입 시스템으로 코드 안정성
-- **Supabase**: 백엔드 인프라 최소화, 실시간 기능
+- **Spring Boot + Kotlin**: 네이버 RFP 준수 백엔드 프레임워크
 - **학습 곡선이 낮고 문서화가 잘 된 최신 기술** 우선
 - **커뮤니티가 활발하고 장기 지원되는 기술** 우선
 

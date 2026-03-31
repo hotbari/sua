@@ -1,55 +1,77 @@
-# Task 003: 데이터베이스 스키마 설계 및 마이그레이션 파일 작성
+# Task 003: PostgreSQL DB 스키마 설계 + 마이그레이션
 
-## 상태
-- [ ] 미완료
+## 명세
 
-## 개요
-Supabase PostgreSQL 기반으로 9개 테이블의 SQL 마이그레이션을 작성하고, RLS 정책을 설계합니다.
-기본 14개 부품 카테고리 시드 데이터와 원가 필드 암호화 처리 방안도 포함합니다.
+DOOH CMS의 전체 데이터베이스 스키마를 PostgreSQL에 설계하고, SQL 마이그레이션 파일을 생성한다. PRD §7의 엔티티 관계를 기반으로 정규화된 테이블을 설계한다.
 
-## 관련 PRD 기능
-- [F001] 부품 관리
-- [F002] 부품 가격 관리
-- [F003] RFP 업로드
-- [F005] 견적 생성
-- [F009] 낙찰 이력
-- [F010] 인증 시스템
-- [F013] 사용자 관리
+## 관련 Feature ID
+
+- 전체 모듈 데이터 저장 기반
 
 ## 관련 파일
-- `supabase/migrations/001_create_tables.sql` — 테이블 생성 마이그레이션
-- `supabase/migrations/002_rls_policies.sql` — RLS 정책
-- `supabase/migrations/003_seed_categories.sql` — 시드 데이터
-- `supabase/migrations/004_encryption.sql` — 암호화 함수
 
-## 수락 기준
-- [ ] 9개 테이블 SQL 마이그레이션이 작성됨
-- [ ] RLS 정책이 테넌트 격리를 보장하도록 설계됨
-- [ ] 14개 부품 카테고리 시드 데이터가 작성됨
-- [ ] 외래 키 관계 및 인덱스가 설계됨
-- [ ] `cost_price` AES-256 암호화 처리 방안이 문서화됨
+```
+db/
+└── migrations/
+    ├── 00001_create_enums.sql
+    ├── 00002_create_users_auth.sql
+    ├── 00003_create_media_companies.sql
+    ├── 00004_create_agencies.sql
+    ├── 00005_create_media.sql
+    ├── 00006_create_media_groups.sql
+    ├── 00007_create_advertisers.sql
+    ├── 00008_create_materials.sql
+    ├── 00009_create_inspections.sql
+    ├── 00010_create_campaigns.sql
+    ├── 00011_create_scheduling.sql
+    ├── 00012_create_audit_logs.sql
+    ├── 00013_create_notifications.sql
+    ├── 00014_create_reports.sql
+    ├── 00015_create_permissions.sql
+    ├── 00016_create_invitations.sql
+    └── 00017_create_indexes.sql
+```
 
 ## 구현 단계
-- [ ] `tenants` 테이블 SQL 작성
-- [ ] `users` 테이블 SQL 작성
-- [ ] `part_categories` 테이블 SQL 작성
-- [ ] `parts` 테이블 SQL 작성
-- [ ] `part_prices` 테이블 SQL 작성
-- [ ] `rfp_documents` 테이블 SQL 작성
-- [ ] `quotations` 테이블 SQL 작성
-- [ ] `quotation_items` 테이블 SQL 작성
-- [ ] `bid_results` 테이블 SQL 작성
-- [ ] 외래 키 관계 설정
-- [ ] 인덱스 설계 및 추가
-- [ ] RLS 정책 설계 (테넌트별 데이터 격리)
-- [ ] 서버 부품 시드 데이터 작성 (CPU, 메모리, SSD, HDD, NIC, RAID, GPU, PSU, 메인보드, 섀시, HBA)
-- [ ] 네트워크·인프라 시드 데이터 작성 (스위치, 광 트랜시버, 케이블)
-- [ ] `cost_price` AES-256 암호화 함수 설계 (pgcrypto 확장)
+
+- [ ] DB 마이그레이션 디렉토리 구조 생성
+- [ ] Enum 타입 정의 (user_role, campaign_status, inspection_status 등)
+- [ ] 사용자 테이블 (users — 인증 시스템 연동)
+- [ ] 매체사 테이블 (media_companies)
+- [ ] 대행사 테이블 (agencies — type: operation/sales)
+- [ ] 매체 테이블 (media — display_spec JSONB, location)
+- [ ] 매체그룹 테이블 (media_groups, media_group_members N:N)
+- [ ] 광고주 테이블 (advertisers)
+- [ ] 소재 테이블 (materials, material_files)
+- [ ] 검수 결과 테이블 (inspection_results — file별 × 항목별)
+- [ ] 캠페인 테이블 (campaigns, campaign_materials N:N)
+- [ ] 편성 테이블 (playlists, playlist_items, schedules)
+- [ ] 감사 로그 테이블 (audit_logs — before/after JSONB, immutable)
+- [ ] 알림 테이블 (notifications, notification_preferences, slack_webhooks)
+- [ ] 리포트 테이블 (report_schedules, report_history)
+- [ ] 권한 매핑 테이블 (user_permissions — user_id, media_id/media_group_id)
+- [ ] 초대 테이블 (invitations — token, expires_at, status)
+- [ ] 인덱스 생성 (조회 성능 최적화)
+- [ ] 외래 키 및 제약 조건 설정
+- [ ] 마이그레이션 스크립트 실행으로 검증
+
+## 수락 기준
+
+1. 모든 마이그레이션이 순서대로 실행 성공한다
+2. 외래 키 관계가 PRD §7 엔티티 관계와 일치한다
+3. audit_logs 테이블에 UPDATE/DELETE 트리거가 차단되어 있다 (불변성)
+4. JSONB 필드(display_spec, before, after)가 적절히 사용된다
+5. 인덱스가 주요 필터링 컬럼(status, media_company_id, created_at)에 설정된다
+6. N:N 관계 테이블(media_group_members, campaign_materials)에 복합 유니크 제약이 있다
+7. 스키마 드리프트 없음 확인
 
 ## 테스트 체크리스트
-- [ ] 마이그레이션 SQL 문법 오류 없음
-- [ ] 외래 키 관계 정상 동작 확인
-- [ ] 시드 데이터 삽입 성공 확인
 
-## 참고사항
-Task 002의 TypeScript 타입 정의와 필드명/타입이 일치해야 합니다. pgcrypto 확장은 Supabase에서 기본 제공됩니다.
+- [ ] 마이그레이션 순방향 실행 성공
+- [ ] 외래 키 참조 무결성 확인 (부모 삭제 시 자식 처리)
+- [ ] audit_logs INSERT 성공, UPDATE/DELETE 차단 확인
+- [ ] 인덱스 생성 확인 (`\di` 명령)
+
+## 의존성
+
+- Task 002 (타입 정의 — 테이블 구조 참조)
