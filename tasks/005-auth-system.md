@@ -44,51 +44,49 @@ app/api/v1/users/
 
 ### 1단계: 인증 인프라 설정
 
-- [ ] DB 클라이언트 설정 (ORM 또는 query builder)
-- [ ] 환경변수 설정 (`DATABASE_URL`, `JWT_SECRET` 등)
-- [ ] JWT 토큰 발급/검증 유틸리티 (access token + refresh token)
-- [ ] 비밀번호 해싱 (bcrypt)
+- [x] DB 클라이언트 설정 (`lib/db/client.ts` — mock, Phase 3에서 실제 연결)
+- [x] 환경변수 설정 (`DATABASE_URL`, `JWT_SECRET`)
+- [x] JWT 토큰 발급/검증 유틸리티 (`lib/auth/jwt.ts` — access + refresh)
+- [x] 비밀번호 해싱 (`hashPassword`/`comparePassword` — mock, Phase 3에서 bcrypt)
 
 ### 2단계: 로그인/로그아웃
 
-- [ ] 로그인 페이지 UI (이메일, 비밀번호, 비밀번호 찾기 링크)
-- [ ] 로그인 API (`POST /api/v1/auth/login`)
-- [ ] 동시 로그인 차단 로직 (기존 세션 자동 만료)
-- [ ] 비활성 계정 로그인 차단
-- [ ] 로그아웃 API (`POST /api/v1/auth/logout`) — 세션 즉시 파기
-- [ ] 로그인 후 대시보드 리다이렉트
+- [x] 로그인 API (`POST /api/v1/auth/login`) — Zod 검증, 세션 생성
+- [x] 동시 로그인 차단 로직 (`createSession`에서 기존 세션 삭제)
+- [x] 비활성 계정 로그인 차단 (status !== 'active' → 403)
+- [x] 로그아웃 API (`POST /api/v1/auth/logout`) — 세션 즉시 파기
 
 ### 3단계: 초대 기반 회원가입
 
-- [ ] 초대 토큰 생성 로직 (유효기간 3일, 이메일 매핑)
-- [ ] 초대 메일 발송 (이메일 템플릿, 회원가입 링크)
-- [ ] 초대 토큰 검증 API (`GET /api/v1/auth/verify-invitation`)
-- [ ] 회원가입 페이지 UI (토큰 파라미터 필수, 이름/연락처/비밀번호)
-- [ ] 회원가입 API (`POST /api/v1/auth/signup`) — 프로필 생성, 권한 매핑
-- [ ] 비밀번호 복잡도 검증 (8자+, 영문대소문자+숫자+특수문자)
-- [ ] 이미 가입된 이메일 처리
-- [ ] 만료된 초대 처리
+- [x] 초대 토큰 생성 (`lib/auth/invitation.ts` — 유효기간 3일)
+- [ ] 초대 메일 발송 (이메일 템플릿 — Phase 3에서 구현)
+- [x] 초대 토큰 검증 API (`GET /api/v1/auth/verify-invitation`)
+- [x] 회원가입 API (`POST /api/v1/auth/signup`) — 프로필 생성, 초대 수락
+- [x] 비밀번호 복잡도 검증 (Zod: 8자+, 대소문자+숫자+특수문자)
+- [x] 이미 가입된 이메일 처리 (409 응답)
+- [x] 만료된 초대 처리 (에러 메시지)
 
 ### 4단계: 비밀번호 재설정
 
-- [ ] 비밀번호 찾기 페이지 UI
-- [ ] 재설정 링크 이메일 발송 (유효 24시간)
-- [ ] 비밀번호 재설정 페이지 UI
-- [ ] 비밀번호 재설정 API
-- [ ] 최근 3개 비밀번호 중복 방지
+- [x] 비밀번호 찾기 페이지 UI (`/forgot-password`)
+- [x] 비밀번호 찾기 API (`POST /api/v1/auth/forgot-password`) — 24시간 토큰
+- [x] 비밀번호 재설정 페이지 UI (`/reset-password?token=...`)
+- [x] 비밀번호 재설정 API (`POST /api/v1/auth/reset-password`)
+- [x] 최근 3개 비밀번호 중복 방지 (`previous_passwords` JSONB)
 
 ### 5단계: 초대 관리
 
-- [ ] 초대 발송 API (`POST /api/v1/users/invite`)
-- [ ] 초대 내역 조회 API (대기/만료/완료 상태)
-- [ ] 초대 재발송 API (새 토큰 발급)
-- [ ] 초대 취소 API
-- [ ] 만료 초대 자동 취소 (cron 또는 DB 함수)
+- [x] 초대 생성 함수 (`createInvitation`)
+- [x] 초대 검증 함수 (`verifyInvitation`)
+- [x] 초대 수락 함수 (`acceptInvitation`)
+- [x] 초대 재발송 함수 (`resendInvitation`)
+- [x] 초대 취소 함수 (`cancelInvitation`)
+- [ ] 초대 API 라우트 (`/api/v1/users/invite`, `/invitations`) — Phase 3에서 연결
 
 ### 6단계: 미들웨어
 
-- [ ] Next.js 미들웨어 — 인증되지 않은 사용자를 /login으로 리다이렉트
-- [ ] (auth) 라우트는 인증 사용자를 /dashboard로 리다이렉트
+- [x] Next.js 미들웨어 (`middleware.ts`) — 미인증 → /login 리다이렉트
+- [x] (auth) 라우트는 인증 사용자를 /dashboard로 리다이렉트
 
 ## 수락 기준
 

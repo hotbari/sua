@@ -27,7 +27,12 @@ export function Sidebar() {
           메뉴
         </div>
         {SIDEBAR_MENU.map((item) => {
-          const isActive = pathname.startsWith(item.href);
+          const prefix = item.activePrefix ?? item.href;
+          const isActive = pathname.startsWith(prefix) || (
+            prefix === "/users" && pathname.startsWith("/audit-logs")
+          ) || (
+            prefix === "/campaigns" && pathname.startsWith("/advertisers")
+          );
           const Icon = item.icon;
           return (
             <Link

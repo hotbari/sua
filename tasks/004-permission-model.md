@@ -28,34 +28,34 @@ app/api/v1/_shared/
 
 ### 1단계: 권한 확인 유틸리티 (서버 사이드)
 
-- [ ] `getUserRole(session)` — 현재 사용자의 역할 반환
-- [ ] `getUserMediaCompanyId(session)` — 소속 매체사 ID 반환
-- [ ] `getPermittedMediaIds(userId)` — 권한 있는 매체 ID 목록 반환 (DB 조회)
-- [ ] `getMaterialScope(userId)` — 영업대행사의 소재 접근 범위(all/own) 반환
-- [ ] `hasMediaAccess(userId, mediaId)` — 특정 매체 접근 권한 확인
-- [ ] `isAdmin(session)` — 어드민 여부
+- [x] `getUserRole(session)` — 현재 사용자의 역할 반환
+- [x] `getUserMediaCompanyId(session)` — 소속 매체사 ID 반환
+- [x] `buildDataScope(session)` → `getPermittedMediaIds` 포함, DataScope 객체 반환
+- [x] `getMaterialScope(scope)` — 영업대행사의 소재 접근 범위(all/own) 반환
+- [x] `hasMediaAccess(scope, mediaId)` — 특정 매체 접근 권한 확인
+- [x] `isAdmin(session)` — 어드민 여부
 
 ### 2단계: 데이터 스코프 필터 (서비스 레이어)
 
-- [ ] `scope-filter.ts` — 역할별 쿼리 WHERE 조건 생성 유틸리티
-- [ ] users 스코프: 어드민=전체, 매체사=본인 매체 소속, 운영대행사=하위 계정, 영업대행사=본인만
-- [ ] media 스코프: 어드민=전체, 매체사=본인 매체, 운영대행사=부여받은 매체
-- [ ] materials 스코프: 어드민=전체, 매체사=본인 매체, 영업대행사=scope별(all/own)
-- [ ] campaigns 스코프: 어드민=전체, 매체사=본인 매체, 영업대행사=scope별
-- [ ] playlists/schedules 스코프: 어드민/매체사/운영대행사만 (영업대행사 구좌현황 조회만)
-- [ ] audit_logs 스코프: 어드민=전체, 매체사/운영대행사=매체 스코프, 영업대행사=본인만
-- [ ] notifications 스코프: 본인 알림만
+- [x] `scope-filter.ts` — 역할별 쿼리 WHERE 조건 생성 유틸리티 (ScopeCondition 타입)
+- [x] users 스코프: 어드민=전체, 매체사=본인 매체 소속, 운영대행사=하위 계정, 영업대행사=본인만
+- [x] media 스코프: 어드민=전체, 매체사=본인 매체, 운영대행사=부여받은 매체
+- [x] materials 스코프: 어드민=전체, 매체사=본인 매체, 영업대행사=scope별(all/own)
+- [x] campaigns 스코프: 어드민=전체, 매체사=본인 매체, 영업대행사=scope별
+- [x] playlists/schedules 스코프: 어드민/매체사/운영대행사만 (영업대행사 구좌현황 조회만)
+- [x] audit_logs 스코프: 어드민=전체, 매체사/운영대행사=매체 스코프, 영업대행사=본인만
+- [x] notifications 스코프: 본인 알림만
 
 ### 3단계: API 미들웨어
 
-- [ ] `auth-middleware.ts` — JWT 세션 검증, 사용자 정보 추출
-- [ ] `permission-guard.ts` — 리소스별 권한 확인 (역할 + 매체 스코프)
-- [ ] API Route에서 미들웨어 적용 패턴 정의
+- [x] `auth-middleware.ts` — withAuth 래퍼 (401/403 처리), re-export
+- [x] `permission-guard.ts` — canAccessMedia, canAccessCampaign, canManageUser
+- [x] API Route에서 미들웨어 적용 패턴 정의 (withAuth + requireRole)
 
 ### 4단계: 클라이언트 유틸리티
 
-- [ ] `lib/auth/permissions.ts` — 메뉴 표시/숨김 판단 함수
-- [ ] 사이드바 메뉴 역할별 필터링
+- [x] `lib/auth/permissions.ts` — getMenuAccess, isMenuVisible, getVisibleMenuKeys
+- [ ] 사이드바 메뉴 역할별 필터링 (Task 007~018 UI 구현 시 적용)
 
 ## 수락 기준
 

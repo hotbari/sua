@@ -34,26 +34,26 @@ db/
 
 ## 구현 단계
 
-- [ ] DB 마이그레이션 디렉토리 구조 생성
-- [ ] Enum 타입 정의 (user_role, campaign_status, inspection_status 등)
-- [ ] 사용자 테이블 (users — 인증 시스템 연동)
-- [ ] 매체사 테이블 (media_companies)
-- [ ] 대행사 테이블 (agencies — type: operation/sales)
-- [ ] 매체 테이블 (media — display_spec JSONB, location)
-- [ ] 매체그룹 테이블 (media_groups, media_group_members N:N)
-- [ ] 광고주 테이블 (advertisers)
-- [ ] 소재 테이블 (materials, material_files)
-- [ ] 검수 결과 테이블 (inspection_results — file별 × 항목별)
-- [ ] 캠페인 테이블 (campaigns, campaign_materials N:N)
-- [ ] 편성 테이블 (playlists, playlist_items, schedules)
-- [ ] 감사 로그 테이블 (audit_logs — before/after JSONB, immutable)
-- [ ] 알림 테이블 (notifications, notification_preferences, slack_webhooks)
-- [ ] 리포트 테이블 (report_schedules, report_history)
-- [ ] 권한 매핑 테이블 (user_permissions — user_id, media_id/media_group_id)
-- [ ] 초대 테이블 (invitations — token, expires_at, status)
-- [ ] 인덱스 생성 (조회 성능 최적화)
-- [ ] 외래 키 및 제약 조건 설정
-- [ ] 마이그레이션 스크립트 실행으로 검증
+- [x] DB 마이그레이션 디렉토리 구조 생성
+- [x] Enum 타입 정의 — 26개 (user_role, campaign_status, inspection_status 등)
+- [x] 사용자 테이블 (users, user_sessions, password_reset_tokens)
+- [x] 매체사 테이블 (media_companies)
+- [x] 대행사 테이블 (agencies — type: operation/sales)
+- [x] 매체 테이블 (media — display_spec, LED, location, 디바이스, 헬스체크)
+- [x] 매체그룹 테이블 (media_groups, media_group_members N:N 복합PK)
+- [x] 광고주 테이블 (advertisers)
+- [x] 소재 테이블 (materials, material_files — 영상 스펙, 파일 교체 추적)
+- [x] 검수 결과 테이블 (inspection_results — file별 × 항목별, 복합 유니크)
+- [x] 캠페인 테이블 (campaigns, campaign_targets, campaign_materials N:N)
+- [x] 편성 테이블 (playlists, playlist_items, schedules — 우선순위 1~4 CHECK)
+- [x] 감사 로그 테이블 (audit_logs — before/after JSONB, UPDATE/DELETE 차단 트리거)
+- [x] 알림 테이블 (notifications, notification_preferences, notification_dnd, slack_webhooks)
+- [x] 리포트 테이블 (report_schedules, report_history)
+- [x] 권한 매핑 테이블 (user_permissions — target_type, material_scope)
+- [x] 초대 테이블 (invitations — token_hash, expires_at, 권한 사전 설정)
+- [x] 인덱스 생성 — 60개 (주요 필터링 컬럼, 부분 인덱스 포함)
+- [x] 외래 키 및 제약 조건 설정 (CASCADE, RESTRICT, SET NULL 적절 분배)
+- [ ] 마이그레이션 스크립트 실행으로 검증 (PostgreSQL 연결 시)
 
 ## 수락 기준
 
